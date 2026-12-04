@@ -59,9 +59,9 @@ function renderDash() {
   const dist = Object.entries(o.score_dist || {}).sort((a, b) => b[0] - a[0])
     .map(([s, c]) => `${s}点：${c}名`).join(" ／ ") || "—";
   const perQ = (o.per_question || []).map((q) =>
-    `<tr><th>第${q.qno}問<br>♪ ${esc(questionByNo(q.qno).title)}</th><td class="num">${q.answered}</td><td class="num">${q.correct}</td>
+    `<tr><th>第${q.qno}問<br>♪ ${esc(questionByNo(q.qno).title)}</th>
      <td class="num">${Math.round((q.rate || 0) * 100)}%</td>
-     <td>${Object.entries(q.wrong || {}).map(([id, c]) => esc(pname(id)) + "：" + c).join("、") || "—"}</td></tr>`).join("");
+     </tr>`).join("");
   const top = (o.top10 || []).map((t, i) => `${i + 1}. ${esc(t.name)}（${t.score}点）`).join("<br>") || "—";
   const reasons = Object.entries(o.reasons_agg || {}).sort((a, b) => b[1] - a[1])
     .map(([r, c]) => `${esc(r)}：${c}`).join(" ／ ") || "—";
@@ -83,8 +83,8 @@ function renderDash() {
     `<h3>得点分布</h3><p>${dist}</p>
      <h3>上位10名（全提出者）</h3><p>${top}</p>
      <h3>推理の決め手 集計</h3><p>${reasons}</p>
-     <h3>問題別 正答率・誤答内訳</h3>
-     <div style="overflow-x:auto"><table><tr><th>問題</th><th class="num">解答者</th><th class="num">正答者</th><th class="num">正答率</th><th>誤答内訳</th></tr>${perQ}</table></div>
+     <h3>問題別 正答率</h3>
+     <div style="overflow-x:auto"><table><tr><th>問題</th><th class="num">正答率</th></tr>${perQ}</table></div>
      <h3>アンケート集計</h3>
      <p>初めて知ったPがいた：${sv.newfound}名 ／ 過去作品を調べた：${sv.researched}名 ／ 新しく好きになったPがいた：${sv.newfav}名</p>
      <p>今後も聴きたい：${keepStr}</p>
